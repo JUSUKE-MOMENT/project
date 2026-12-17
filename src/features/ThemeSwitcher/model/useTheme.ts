@@ -19,10 +19,16 @@ export const useTheme = () => {
       document.documentElement.style.setProperty("--theme-x", `${x}px`);
       document.documentElement.style.setProperty("--theme-y", `${y}px`);
 
-      document.startViewTransition(() => {
+      const applyTheme = () => {
         document.documentElement.dataset.theme = nextTheme;
         setTheme(nextTheme);
-      });
+      };
+
+      if (document.startViewTransition) {
+        document.startViewTransition(applyTheme);
+      } else {
+        applyTheme();
+      }
     },
     [theme],
   );
